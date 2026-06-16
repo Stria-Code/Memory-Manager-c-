@@ -1,7 +1,7 @@
 #pragma once
 #include "IEntity.h"
 
-class Engine;
+
 class BottomBlocker : public IEntity
 {
 public:
@@ -15,5 +15,4 @@ private:
 
 	int blockerMovementSpeed;
 };
-
 

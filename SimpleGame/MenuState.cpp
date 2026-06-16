@@ -26,8 +26,10 @@ MenuState::~MenuState()
 
 void MenuState::GameStateUpdate(Game* game)
 {
-	//Sets the menu screen
-	//When enter key is pressed game restarts and state changes to playing state
+	//if (!game->GetCurrentState())
+	//{
+	//	game->ChangeState(this);
+	//}
 
 	Engine::GetInstance()->SetMenuCondition(true);
 

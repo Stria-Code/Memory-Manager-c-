@@ -97,6 +97,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>.\lib\x86</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -111,7 +112,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>.\lib\x64</AdditionalLibraryDirectories>
-      <AdditionalDependencies>SDL3.lib;SDL3_ttf.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>MemoryManager_x64D.lib;SDL3.lib;SDL3_ttf.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -122,14 +123,22 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>.\include;.\include\SDL3;.\include\SDL3_ttf;</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>.\lib\x64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>MemoryManager_x64R.lib;SDL3.lib;SDL3_ttf.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BottomBlocker.cpp" />
+    <ClCompile Include="InstrumentationProfiler.cpp" />
+    <ClCompile Include="Logger.cpp" />
+    <ClCompile Include="PacketsToLog.cpp" />
+    <ClCompile Include="ProfilePacket.cpp" />
+    <ClCompile Include="TopBlocker.cpp" />
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="IEntity.cpp" />
     <ClCompile Include="Game.cpp" />
@@ -142,11 +151,15 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayingState.cpp" />
     <ClCompile Include="SDLInitialize.cpp" />
-    <ClCompile Include="TopBlocker.cpp" />
     <ClCompile Include="Transform.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BottomBlocker.h" />
+    <ClInclude Include="InstrumentationProfiler.h" />
+    <ClInclude Include="Logger.h" />
+    <ClInclude Include="PacketsToLog.h" />
+    <ClInclude Include="ProfilePacket.h" />
+    <ClInclude Include="TopBlocker.h" />
     <ClInclude Include="Engine.h" />
     <ClInclude Include="IEntity.h" />
     <ClInclude Include="Game.h" />
@@ -158,7 +171,6 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayingState.h" />
     <ClInclude Include="SDLInitialize.h" />
-    <ClInclude Include="TopBlocker.h" />
     <ClInclude Include="Transform.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

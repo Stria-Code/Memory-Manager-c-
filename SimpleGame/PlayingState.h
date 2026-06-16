@@ -1,7 +1,7 @@
 #pragma once
 #include "IGameState.h"
 
-class Engine; class InputManager; class GameOverState; class Player;
+class Engine; class InputManager; class GameOverState; class Player; class InstrumenationProfiler;
 class PlayingState : public IGameState
 {
 

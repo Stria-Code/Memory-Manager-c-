@@ -1,7 +1,8 @@
 #pragma once
+#include "NewOverride.h"
 
 struct Transform;
-class IEntity
+class IEntity : public NewOverride
 {
 public:
 

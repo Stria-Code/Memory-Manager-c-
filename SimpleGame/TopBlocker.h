@@ -1,7 +1,7 @@
 #pragma once
 #include "IEntity.h"
 
-class Engine;
+
 class TopBlocker : public IEntity
 {
 public:

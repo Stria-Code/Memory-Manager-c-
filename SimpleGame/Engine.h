@@ -1,10 +1,11 @@
 #pragma once
 #include "SDLInitialize.h"
+#include "NewOverride.h"
 #include <vector>
 
 //Engine singleton pattern
 struct Transform; class InputManager; class InstrumentationProfiler;
-class Engine
+class Engine : public NewOverride
 {
 public:
 
@@ -15,10 +16,12 @@ public:
 	SDL_FRect ConvertToSdlRect(Transform t);
 	bool GetIsRunning();
 	void EngineUpdate();
+	//bool CheckCollision(SDL_FRect* playerRect);
+	//bool CheckGapCollision(SDL_FRect* playerRect);
 	void RenderObstacles();
 	void SetText(std::string textToSet);
 	//void RenderPlayer(const Transform* t);
-	void RenderText(const std::string& text, float x, float y);
+	void RenderText(const std::string& text);
 	float GetDeltaTime();
 	void EventManager();
 	void RegisterTransform(const Transform* t, bool shouldRender);
@@ -41,6 +44,10 @@ private:
 	SDLInitialize sdl;
 	SDL_Event event;
 	SDL_Renderer* render;
+	SDL_Surface* textSurface;
+	SDL_Texture* menuTexture;
+	SDL_Texture* loseTexture;
+	SDL_Texture* textTexture;
 	TTF_Font* font;
 	SDL_FRect* playerRect;
 	std::string text;

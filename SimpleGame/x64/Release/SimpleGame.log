@@ -1,0 +1,78 @@
+﻿  BottomBlocker.cpp
+  InstrumentationProfiler.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'BottomBlocker.cpp')
+  
+  Logger.cpp
+  PacketsToLog.cpp
+  ProfilePacket.cpp
+  TopBlocker.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'TopBlocker.cpp')
+  
+  Engine.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'Engine.cpp')
+  
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Engine.cpp(15,2): warning C4150: deletion of pointer to incomplete type 'SDL_Renderer'; no destructor called
+      D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\SDL3\SDL_render.h(119,16):
+      see declaration of 'SDL_Renderer'
+  
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Engine.cpp(16,2): warning C4150: deletion of pointer to incomplete type 'TTF_Font'; no destructor called
+      D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\SDL3_ttf\SDL_ttf.h(113,16):
+      see declaration of 'TTF_Font'
+  
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Engine.cpp(76,25): warning C4244: '=': conversion from 'Uint64' to 'float', possible loss of data
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Engine.cpp(269,42): warning C4838: conversion from 'int' to 'float' requires a narrowing conversion
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Engine.cpp(269,42): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Engine.cpp(269,58): warning C4838: conversion from 'int' to 'float' requires a narrowing conversion
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Engine.cpp(269,58): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+  IEntity.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'IEntity.cpp')
+  
+  Game.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'Game.cpp')
+  
+  GameOverState.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'GameOverState.cpp')
+  
+  IGameState.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'IGameState.cpp')
+  
+  Gap.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'Gap.cpp')
+  
+  InputManager.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'InputManager.cpp')
+  
+  Main.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'Main.cpp')
+  
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\Main.cpp(18,13): warning C4244: 'argument': conversion from 'time_t' to 'unsigned int', possible loss of data
+  MenuState.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'MenuState.cpp')
+  
+  Player.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'Player.cpp')
+  
+  PlayingState.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'PlayingState.cpp')
+  
+  SDLInitialize.cpp
+  Transform.cpp
+  Generating code
+  363 of 382 functions (95.0%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    5 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  SimpleGame.vcxproj -> D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\x64\Release\SimpleGame.exe

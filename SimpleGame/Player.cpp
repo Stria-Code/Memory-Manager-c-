@@ -19,15 +19,17 @@ Player::~Player()
 
 void Player::MoveEntity()
 {
+	float deltaTime = Engine::GetInstance()->GetDeltaTime();
+
 	//move player upwards if user preses space / downwards if player doesn't press anything
 	if (InputManager::GetInstance()->IsKeyPressed(SPACE))
 	{
-		float y = this->GetY() - (this->GetSpeed() * Engine::GetInstance()->GetDeltaTime());
+		float y = this->GetY() - (this->GetSpeed() * deltaTime);
 		this->SetY(y);
 	}
 	else
 	{
-		float y = this->GetY() + (playerFallingSpeed * Engine::GetInstance()->GetDeltaTime());
+		float y = this->GetY() + (playerFallingSpeed * deltaTime);
 		this->SetY(y);
 	}
 

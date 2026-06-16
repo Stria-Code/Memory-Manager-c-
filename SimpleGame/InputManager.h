@@ -1,5 +1,5 @@
 #pragma once
-
+#include "NewOverride.h"
 
 enum Key
 {
@@ -11,7 +11,7 @@ enum Key
 };
 
 
-class InputManager
+class InputManager : public NewOverride
 {
 public:
 

@@ -7,6 +7,7 @@
 #include "Gap.h"
 #include "BottomBlocker.h"
 #include "TopBlocker.h"
+#include "InstrumentationProfiler.h"
 #include <string>
 
 PlayingState* PlayingState::instance = nullptr;
@@ -31,24 +32,63 @@ PlayingState::~PlayingState()
 
 void PlayingState::GameStateUpdate(Game* game)
 {
-	//Functionality for the playing state
-	//Displays score, moves and spawns entities and checks for collision
+#ifdef _DEBUG
 
-	Engine::GetInstance()->SetText("Score: " + std::to_string(game->GetScore()));
-	
+	InstrumentationProfiler time("GameStateUpdate PlayingState");
+
+#endif
+
+	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("SetText");
+
+#endif
+
+		Engine::GetInstance()->SetText("Score: " + std::to_string(game->GetScore()));
+	}
 
 	Player* player = game->GetPlayer();
 
 	if (player)
 	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("MoveEntity");
+
+#endif
 		player->MoveEntity();
 	}
-
-	game->SpawnObstacles();
-	game->MoveObstacles();
 	
+
+	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("SpawnObstacles");
+
+#endif
+
+		game->SpawnObstacles();
+	}
+
+	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("MoveObstacles");
+
+#endif
+
+		game->MoveObstacles();
+	}
+
 	if (game->CheckPlayerCollision())
 	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("ChangeState");
+
+#endif
+
 		game->ChangeState(GameOverState::GetInstance());
 	}
 }

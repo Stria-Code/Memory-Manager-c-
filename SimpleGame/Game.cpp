@@ -6,6 +6,7 @@
 #include "Gap.h"
 #include "TopBlocker.h"
 #include "BottomBlocker.h"
+#include "InstrumentationProfiler.h"
 #include <cstdlib>
 #include <string>
 
@@ -22,8 +23,8 @@ Game::Game()
 
 	//create arrays for each obstacle
 	player = new Player();
-	topPool = new TopBlocker[BLOCKER_POOL_SIZE];
-	bottomPool = new BottomBlocker[BLOCKER_POOL_SIZE];
+    topPool = new TopBlocker[BLOCKER_POOL_SIZE];
+	bottomPool = new BottomBlocker[BLOCKER_POOL_SIZE] ;
 	gapPool = new Gap[BLOCKER_POOL_SIZE];
 
 	//initializez them to false in the set active function
@@ -45,6 +46,12 @@ Game::~Game()
 
 void Game::GameUpdate()
 {
+#ifdef _DEBUG
+
+	InstrumentationProfiler time("GameUpdate");
+
+#endif
+	
 	//Gives the IGameState interface this Game class as an object
 	if (currentState)
 	{
@@ -77,13 +84,13 @@ bool Game::CheckPlayerCollision()
 	{
 		if (CheckCollision(playerT, topPool[i].GetTransform()))
 		{
-			std::cout << "Hit top pipe!" << std::endl;
+			//std::cout << "Hit top pipe!" << std::endl;
 			return true;
 		}
 
 		if (CheckCollision(playerT, bottomPool[i].GetTransform()))
 		{
-			std::cout << "Hit bottom pipe!" << std::endl;
+			//std::cout << "Hit bottom pipe!" << std::endl;
 			return true;
 		}
 
@@ -98,7 +105,7 @@ bool Game::CheckPlayerCollision()
 				gapPool[i].SetScoredTrue();
 
 				UpdateScore();
-				std::cout << "Through gap!" << std::endl;
+				//std::cout << "Through gap!" << std::endl;
 			}
 
 			return false;
@@ -115,7 +122,7 @@ Player* Game::GetPlayer()
 
 void Game::SpawnObstacles()
 {
-	//checks the time between obstacle spawns
+	//calculates time between obstacle spawns
 	std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
 	float durationBetweenRelocations = std::chrono::duration<float>(now - lastSpawn).count();
 
@@ -164,13 +171,13 @@ void Game::SpawnObstacles()
 			break;
 		}
 
-	}
-
+    }
+	
 }
 
 void Game::MoveObstacles()
 {
-	//Continuous movement of obstacles and gaps towards the right side
+	//Continuous movement of pipes and gaps towards the right side
 	for (int i = 0; i < BLOCKER_POOL_SIZE; ++i)
 	{
 		if (!topPool[i].IsActive()) continue;
@@ -186,7 +193,6 @@ void Game::MoveObstacles()
 			topPool[i].SetActive(false);
 			bottomPool[i].SetActive(false);
 			gapPool[i].SetActive(false);
-
 
 			//Unregisters their transforms as well so previous transforms don't just stack up into the vector
 			Engine::GetInstance()->UnregisterTransform(topPool[i].GetTransform());
@@ -225,14 +231,12 @@ void Game::Restart()
 		Engine::GetInstance()->UnregisterTransform(bottomPool[i].GetTransform());
 		Engine::GetInstance()->UnregisterTransform(gapPool[i].GetTransform());
 
-		topPool[i].SetX(1500);
-		bottomPool[i].SetX(1500);
-		gapPool[i].SetX(1500);
+		topPool[i].SetX(-500);
+		bottomPool[i].SetX(-500);
+		gapPool[i].SetX(-500);
 	}
 
 	//Restart spawn timer
 	lastSpawn = std::chrono::steady_clock::now();
 }
-
-
 

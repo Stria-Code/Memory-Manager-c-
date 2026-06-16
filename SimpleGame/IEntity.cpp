@@ -3,7 +3,7 @@
 
 IEntity::IEntity()
 {
-	m_transform = new Transform(0, 0, 0, 0);
+	m_transform = new Transform(0,0,0,0);
 	speed = 0;
 	active = false;
 }

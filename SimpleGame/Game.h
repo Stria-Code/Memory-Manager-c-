@@ -1,12 +1,13 @@
 #pragma once
 #include <vector>
 #include <chrono>
+#include "NewOverride.h"
 #include "Transform.h"
 #include "IGameState.h"
 #include "MenuState.h"
 
-class Engine; class IEntity; class InputManager; class Player; class Gap; class BottomBlocker; class TopBlocker;
-class Game
+class Engine; class IEntity; class InputManager; class Player; class Gap; class BottomBlocker; class TopBlocker; class InstrumentationProfiler;
+class Game : public NewOverride
 {
 public:
 	Game();
@@ -38,6 +39,7 @@ private:
 	bool isMenuActive;
 
 	IGameState* currentState;
-
+	
 	std::chrono::steady_clock::time_point lastSpawn;
 };
+

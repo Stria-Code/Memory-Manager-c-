@@ -1,8 +1,8 @@
 #pragma once
 #include "IEntity.h"
 
-class Engine;
-class Gap : public IEntity
+
+class Gap : public IEntity 
 {
 public:
 
@@ -19,5 +19,4 @@ private:
 	int gapMovementSpeed;
 	bool scored;
 };
-
 

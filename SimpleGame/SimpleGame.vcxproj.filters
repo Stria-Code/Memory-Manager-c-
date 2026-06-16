@@ -42,6 +42,9 @@
     <ClCompile Include="Gap.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="TopBlocker.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -54,10 +57,19 @@
     <ClCompile Include="PlayingState.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="TopBlocker.cpp">
+    <ClCompile Include="BottomBlocker.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BottomBlocker.cpp">
+    <ClCompile Include="InstrumentationProfiler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Logger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PacketsToLog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ProfilePacket.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -86,6 +98,9 @@
     <ClInclude Include="Gap.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="TopBlocker.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Player.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -98,10 +113,19 @@
     <ClInclude Include="PlayingState.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="TopBlocker.h">
+    <ClInclude Include="BottomBlocker.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BottomBlocker.h">
+    <ClInclude Include="InstrumentationProfiler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ProfilePacket.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PacketsToLog.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

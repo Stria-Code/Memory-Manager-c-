@@ -1,7 +1,8 @@
 #pragma once
+#include "NewOverride.h"
 
 class Game;
-class IGameState
+class IGameState : public NewOverride
 {
 public:
 	virtual ~IGameState() = default;

@@ -1,6 +1,7 @@
 #include "Engine.h"
 #include "Transform.h"
 #include "InputManager.h"
+#include "InstrumentationProfiler.h"
 
 Engine* Engine::instance = nullptr;
 
@@ -13,6 +14,10 @@ Engine::~Engine()
 	delete playerRect;
 	delete render;
 	delete font;
+	SDL_DestroySurface(textSurface);
+	SDL_DestroyTexture(menuTexture);
+	SDL_DestroyTexture(loseTexture);
+	SDL_DestroyTexture(textTexture);
 	obsRects.clear();
 	obsGapsRects.clear();
 }
@@ -21,40 +26,24 @@ Engine::~Engine()
 void Engine::RenderMenuScreen()
 {
 
-	SDL_Surface* menuSurface = SDL_LoadBMP("Assets/MenuScreen.bmp");
+#ifdef _DEBUG
 
-	if (!menuSurface)
-	{
-		std::cout << "Surface failed: " << SDL_GetError() << std::endl;
-		return;
-	}
+	InstrumentationProfiler time("RenderMenuScreen");
 
-	SDL_Texture* menuTexture = SDL_CreateTextureFromSurface(render, menuSurface);
-
-	SDL_DestroySurface(menuSurface);
+#endif
 
 	SDL_RenderTexture(render, menuTexture, NULL, NULL);
-	SDL_DestroyTexture(menuTexture);
 }
 
 void Engine::RenderLoseScreen()
 {
+#ifdef _DEBUG
 
-	SDL_Surface* loseSurface = SDL_LoadBMP("Assets/LoseScreen.bmp");
+	InstrumentationProfiler time("RenderLoseScreen");
 
-	if (!loseSurface)
-	{
-		std::cout << "Surface failed: " << SDL_GetError() << std::endl;
-		return;
-	}
-
-	SDL_Texture* loseTexture = SDL_CreateTextureFromSurface(render, loseSurface);
-
-	SDL_DestroySurface(loseSurface);
+#endif
 
 	SDL_RenderTexture(render, loseTexture, NULL, NULL);
-	SDL_DestroyTexture(loseTexture);
-
 }
 
 //Singleton instance
@@ -71,7 +60,12 @@ Engine* Engine::GetInstance()
 //Initializer function
 void Engine::EngineInit()
 {
+#ifdef _DEBUG
 
+	InstrumentationProfiler time("EngineInit");
+
+#endif
+		
 	playerRect = new SDL_FRect{ 50.0f, 50.0f, 50.0f, 50.0f };
 	text = "score: ";
 	sdl.SDLInit();
@@ -82,6 +76,29 @@ void Engine::EngineInit()
 	lastTime = SDL_GetTicks();
 	loseCondition = false;
 
+	//initialise menu and lose screen textures and surfaces in the engine init ONCE
+	//this is going to rise the time it takes for the engine init to execute, but greatly lower the overall time it used to take to re-create a texture each time 
+	SDL_Surface* menuSurface = SDL_LoadBMP("Assets/MenuScreen.bmp");
+
+	if (!menuSurface)
+	{
+		std::cout << "Surface failed: " << SDL_GetError() << std::endl;
+		return;
+	}
+
+	menuTexture = SDL_CreateTextureFromSurface(render, menuSurface);
+	SDL_DestroySurface(menuSurface);
+
+	SDL_Surface* loseSurface = SDL_LoadBMP("Assets/LoseScreen.bmp");
+
+	if (!loseSurface)
+	{
+		std::cout << "Surface failed: " << SDL_GetError() << std::endl;
+		return;
+	}
+
+	loseTexture = SDL_CreateTextureFromSurface(render, loseSurface);
+	SDL_DestroySurface(loseSurface);
 }
 
 SDL_FRect* Engine::ConvertPlayerToSdlRect(float x, float y, float w, float h)
@@ -114,19 +131,61 @@ bool Engine::GetIsRunning()
 
 void Engine::EngineUpdate()
 {
+	
+#ifdef _DEBUG
 
-	EventManager();
+	InstrumentationProfiler time("EngineUpdate");
 
-	SDL_SetRenderDrawColor(render, 0, 0, 0, 255);
-	SDL_RenderClear(render);
+#endif
 
-	SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
-	SDL_RenderFillRect(render, playerRect);
+	 {
+#ifdef _DEBUG
 
-	RenderObstacles();
-	RenderText(text, 0, 0);
+	    InstrumentationProfiler time("EventManager");
 
+#endif
+		EventManager();
+	 }
 
+	{
+#ifdef _DEBUG
+
+		 InstrumentationProfiler time("RenderClear");
+
+#endif
+		SDL_SetRenderDrawColor(render, 0, 0, 0, 255);
+		SDL_RenderClear(render);
+	}
+
+	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("RenderFill");
+
+#endif
+		SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
+		SDL_RenderFillRect(render, playerRect);
+
+	}
+
+	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("RenderObstacles");
+
+#endif
+		RenderObstacles();
+	}
+
+	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("RenderText");
+
+#endif
+		RenderText(text);
+	}
+	
 	if (menuCondition)
 	{
 		RenderMenuScreen();
@@ -141,9 +200,23 @@ void Engine::EngineUpdate()
 		loseCondition = false;
 	}
 
+	{
+#ifdef _DEBUG
 
-	SDL_RenderPresent(render);
-	SDL_Delay(16);
+		InstrumentationProfiler time("RenderPresent");
+
+#endif
+		SDL_RenderPresent(render);
+	}
+
+	{
+#ifdef _DEBUG
+
+		InstrumentationProfiler time("SDL_Delay");
+
+#endif
+		SDL_Delay(16);
+	}
 }
 
 
@@ -162,19 +235,30 @@ void Engine::SetText(std::string textToSet)
 	text = textToSet;
 }
 
-
 //function for text rendering
-void Engine::RenderText(const std::string& text, float x, float y)
+void Engine::RenderText(const std::string& text)
 {
+	if (textSurface)
+	{
+		SDL_DestroySurface(textSurface);
+	}
+
+	if (textTexture)
+	{
+		SDL_DestroyTexture(textTexture);
+	}
+
 	SDL_Color white = { 255, 255, 255, 255 };
-	SDL_Surface* textSurface = TTF_RenderText_Solid(font, text.c_str(), text.length(), white);
+	textSurface = TTF_RenderText_Solid(font, text.c_str(), text.length(), white);
+
 	if (!textSurface)
 	{
 		std::cout << "TTF_RenderText_Solid failed: " << SDL_GetError() << std::endl;
 		return;
 	}
 
-	SDL_Texture* textTexture = SDL_CreateTextureFromSurface(render, textSurface);
+	textTexture = SDL_CreateTextureFromSurface(render, textSurface);
+
 	if (!textTexture)
 	{
 		std::cout << "SDL_CreateTextureFromSurface failed: " << SDL_GetError() << std::endl;
@@ -182,11 +266,8 @@ void Engine::RenderText(const std::string& text, float x, float y)
 		return;
 	}
 
-	SDL_FRect textRect = { x, y, textSurface->w, textSurface->h };
+	SDL_FRect textRect = { 0, 0, textSurface->w, textSurface->h };
 	SDL_RenderTexture(render, textTexture, nullptr, &textRect);
-
-	SDL_DestroySurface(textSurface);
-	SDL_DestroyTexture(textTexture);
 }
 
 //deltatime calculation
@@ -197,7 +278,7 @@ float Engine::GetDeltaTime()
 	lastTime = static_cast<float>(SDL_GetTicks());
 
 	return deltaTime;
-
+	
 }
 
 //event manager for keeping track of key presses
@@ -262,7 +343,7 @@ void Engine::EventManager()
 	}
 }
 
-//registers objects transforms into vectors
+//registers objects into vectors that should be rendered
 void Engine::RegisterTransform(const Transform* t, bool shouldRender)
 {
 	if (shouldRender)
@@ -275,9 +356,9 @@ void Engine::RegisterTransform(const Transform* t, bool shouldRender)
 	}
 }
 
+//unregisters objects from the vectors if there is no need for them to be rendered anymore
 void Engine::UnregisterTransform(const Transform* t)
 {
-	//takes out vector elements if they are not used anymore
 	std::vector<const Transform*>::iterator it = std::find(obsRects.begin(), obsRects.end(), t);
 	if (it != obsRects.end())
 	{
@@ -300,3 +381,4 @@ void Engine::SetMenuCondition(bool shouldRenderMenu)
 {
 	menuCondition = shouldRenderMenu;
 }
+

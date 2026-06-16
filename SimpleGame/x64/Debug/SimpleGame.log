@@ -1,5 +1,7 @@
 ﻿  Game.cpp
-  PlayingState.cpp
-  TopBlocker.cpp
+D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\SimpleGame\include\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'Game.cpp')
+  
+  Logger.cpp
   Generating Code...
-  SimpleGame.vcxproj -> D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_Submission2\WeirdRedJumpySquare_Sebastian_Submission\WeirdRedJumpySquare\x64\Debug\SimpleGame.exe
+  SimpleGame.vcxproj -> D:\Uni Stuff\Games Memory Management Y3\WeirdRedJumpySquare_Sebastian_FinalSubmission\WeirdRedJumpySquare\x64\Debug\SimpleGame.exe
