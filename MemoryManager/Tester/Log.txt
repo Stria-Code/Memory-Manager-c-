@@ -1,0 +1,54 @@
+-----TEST 1: CAN MEMORY MANAGER ALLOCATE?-----
+
+Allocating 200 bytes....
+
+Allocation was a success
+
+-----TEST 2: DOES MEMORY MANAGER DEALLOCATE PROPERLY?-----
+
+Remaining memory before allocation: 10000
+
+Remaining memory after allocation: 6968
+
+Remaining memory after deallocation: 10000
+
+-----TEST 3: TIME IT TAKES FOR SINGULAR ALLOCATION/DEALLOCATION-----
+
+Time taken for singular allocation of 100000 bytes in milliseconds: 0.000100
+
+Time taken for singular deallocation of 100000 bytes in milliseconds: 0.000100
+
+-----TEST 6: ZERO BYTE ALLOCATION-----
+
+Allocating 0 bytes....
+
+Zero byte allocation is a valid pointer
+
+-----TEST 7: MAXIMUM MEMORY ALLOCATION-----
+
+Allocating the entire memory.....
+
+Couldn't allocate the entire memory
+
+-----TEST 8: DOUBLE DEALLOCATION-----
+
+First deallocation in progress... its a success
+
+Second deallocation in progress... its also a success
+
+-----TEST 9: INVALID DEALLOCATION-----
+
+Creating a pointer...
+
+Deallocating the pointer without allocating it with the Allocate function...
+
+The pointer is invalid, deallocation is a fail
+
+-----TEST 10: TIME IT TAKES FOR ALLOCATION AND DEALLOCATION OF RANDOM BYTES IN MEMORY-----
+
+Time taken for 5000 random allocations in milliseconds: 0.038300
+
+Time taken for 5000 random deallocations in milliseconds: 0.000200
+
+Remaining memory after deallocation: 10000
+

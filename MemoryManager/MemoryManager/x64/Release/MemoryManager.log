@@ -1,0 +1,6 @@
+﻿  MemoryManager.cpp
+  NewOverride.cpp
+D:\Uni Stuff\Games Memory Management Y3\MemoryManagerTester_Sebastian_Submission\MemoryManager\MemoryManager\NewOverride.h(10,49): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  (compiling source file 'NewOverride.cpp')
+  
+  MemoryManager.vcxproj -> D:\Uni Stuff\Games Memory Management Y3\MemoryManagerTester_Sebastian_Submission\MemoryManager\x64\Release\MemoryManager.lib
