@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\GitProjects\\Memory Manager c\u002B\u002B\\MemoryManager\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7ECFF996-E680-4035-A28E-E1D0D502527B}|MemoryManager\\MemoryManager.vcxproj|D:\\GitProjects\\Memory Manager c\u002B\u002B\\MemoryManager\\MemoryManager\\MemoryManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{7ECFF996-E680-4035-A28E-E1D0D502527B}|MemoryManager\\MemoryManager.vcxproj|solutionrelative:MemoryManager\\MemoryManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MemoryManager.cpp",
+              "DocumentMoniker": "D:\\GitProjects\\Memory Manager c\u002B\u002B\\MemoryManager\\MemoryManager\\MemoryManager.cpp",
+              "RelativeDocumentMoniker": "MemoryManager\\MemoryManager.cpp",
+              "ToolTip": "D:\\GitProjects\\Memory Manager c\u002B\u002B\\MemoryManager\\MemoryManager\\MemoryManager.cpp",
+              "RelativeToolTip": "MemoryManager\\MemoryManager.cpp",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-06-28T19:03:14.736Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
